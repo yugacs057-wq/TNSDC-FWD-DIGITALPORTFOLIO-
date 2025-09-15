@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Yuvaraj R — Student Portfolio</title>
+  <meta name="description" content="Portfolio of Yuvaraj R — projects, skills, and contact details." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1020;        /* page background */
+      --card:#12193a;      /* card background */
+      --text:#e6ecff;      /* main text */
+      --muted:#9fb0ff;     /* subtle text */
+      --accent:#6ea8fe;    /* buttons/links */
+      --accent-2:#a38bff;  /* gradient end */
+      --ring:rgba(110,168,254,.25); /* focus ring */
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--text); background:radial-gradient(1000px 600px at 10% -10%, #1a2459 0%, #0b1020 40%) fixed,
+                         radial-gradient(1200px 800px at 110% 10%, #1e1b4b 0%, #0b1020 45%) fixed,
+                         var(--bg);
+      line-height:1.6; 
+    }
+    a{color:var(--accent); text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    .container{max-width:1100px; margin:0 auto; padding:24px}
+
+    /* Header */
+    .nav{
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+      position:sticky; top:0; background:rgba(11,16,32,.65); backdrop-filter:blur(8px);
+      border-bottom:1px solid rgba(255,255,255,.06); z-index:20; padding:12px 24px;
+    }
+    .brand{display:flex; align-items:center; gap:12px; font-weight:700}
+    .brand .dot{width:10px; height:10px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--accent-2)); box-shadow:0 0 18px var(--ring)}
+    .nav a.btn{padding:10px 14px; border-radius:14px; background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#0b1020; font-weight:700}
+
+    /* Hero */
+    .hero{display:grid; grid-template-columns:1.1fr .9fr; gap:28px; align-items:center; padding:64px 24px 24px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03)); border:1px solid rgba(255,255,255,.08); border-radius:20px; padding:24px; box-shadow:0 10px 30px rgba(0,0,0,.25)}
+    .title{font-size:clamp(28px, 4vw, 44px); line-height:1.15; margin:0 0 8px; font-weight:800}
+    .subtitle{color:var(--muted); margin:6px 0 18px}
+
+    .actions{display:flex; gap:12px; flex-wrap:wrap}
+    .btn{
+      display:inline-flex; align-items:center; gap:10px; padding:12px 16px; border-radius:14px; font-weight:700; border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.06); color:var(--text); cursor:pointer
+    }
+    .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#0b1020; border-color:transparent}
+    .btn:focus{outline:none; box-shadow:0 0 0 6px var(--ring)}
+
+    .avatar-wrap{display:grid; place-items:center}
+    .avatar{
+      width:min(280px, 70%); aspect-ratio:1/1; border-radius:26px; overflow:hidden; border:1px solid rgba(255,255,255,.12);
+      box-shadow:0 12px 40px rgba(0,0,0,.35)
+    }
+    .avatar img{width:100%; height:100%; object-fit:cover}
+
+    /* Sections */
+    section{padding:32px 24px}
+    h2{font-size:clamp(20px,2.8vw,30px); margin:0 0 12px}
+    .grid{display:grid; gap:16px}
+    .grid.cols-3{grid-template-columns:repeat(3, 1fr)}
+    .grid.cols-2{grid-template-columns:repeat(2, 1fr)}
+
+    .pill{display:inline-block; padding:8px 12px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1)}
+
+    .footer{padding:30px 24px 80px; color:var(--muted); text-align:center}
+
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr; padding-top:90px}
+      .grid.cols-3{grid-template-columns:1fr}
+      .grid.cols-2{grid-template-columns:1fr}
+      .avatar{width:65%}
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="brand"><span class="dot"></span> <span>Yuvaraj R</span></div>
+    <nav class="actions">
+      <a class="btn" href="#about">About</a>
+      <a class="btn" href="#projects">Projects</a>
+      <a class="btn" href="#contact">Contact</a>
+      <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="card">
+        <h1 class="title">Hi, I'm <span style="background:linear-gradient(135deg,var(--accent),var(--accent-2)); -webkit-background-clip:text; background-clip:text; color:transparent">Yuvaraj R</span></h1>
+        <p class="subtitle">Aspiring student passionate about technology and building clean, useful projects.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">View Projects</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+        <div style="margin-top:16px; color:var(--muted); font-size:14px">
+          <span class="pill">Based in India</span>
+          <span class="pill">Open to internships</span>
+        </div>
+      </div>
+      <div class="avatar-wrap">
+        <div class="avatar">
+          <!-- 👉 Replace the src below with your own photo path, e.g., images/yuvaraj.jpg -->
+          <img src="https://uploads.onecompiler.io/43v5jbh5t/43vkmnvhe/1000044255.jpg" alt="Portrait of Yuvaraj R" />
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <div class="card">
+        <p>
+          I'm Yuvaraj R. I enjoy learning new concepts, solving problems, and turning ideas into small products.
+          Below are my quick details. Update this text with your real course/college if you like.
+        </p>
+        <div class="grid cols-2" style="margin-top:10px">
+          <div class="pill">Name: <strong>Yuvaraj R</strong></div>
+          <div class="pill">Email: <a href="mailto:yugacs057@gmail.com">yugacs057@gmail.com</a></div>
+          <div class="pill">Phone: <a href="tel:+919600784723">+91 96007 84723</a></div>
+          <div class="pill">Status: Student</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="grid cols-3">
+        <article class="card">
+          <h3 style="margin:0 0 6px">Project One</h3>
+          <p class="subtitle">Short description of a project you built or studied. What problem did it solve?</p>
+          <a class="btn" href="#">View</a>
+        </article>
+        <article class="card">
+          <h3 style="margin:0 0 6px">Project Two</h3>
+          <p class="subtitle">Another small build—could be a website, Python script, or a college assignment.</p>
+          <a class="btn" href="#">View</a>
+        </article>
+        <article class="card">
+          <h3 style="margin:0 0 6px">Project Three</h3>
+          <p class="subtitle">Describe your role, tools used, and the impact or what you learned.</p>
+          <a class="btn" href="#">View</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="card">
+        <p class="subtitle">Edit this list to match what you know.</p>
+        <div class="grid cols-3">
+          <span class="pill">HTML & CSS</span>
+          <span class="pill">JavaScript</span>
+          <span class="pill">C / C++</span>
+          <span class="pill">Python</span>
+          <span class="pill">Git & GitHub</span>
+          <span class="pill">Figma / UI Basics</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="card">
+        <p>You can reach me anytime. I usually respond within a day.</p>
+        <div class="actions" style="margin:10px 0 4px">
+          <a class="btn primary" href="mailto:ryuva2326@gmail.com">Email Me</a>
+          <a class="btn" href="tel:+919600784723">Call</a>
+          <a class="btn" href="https://wa.me/919600784723" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+        <p class="subtitle" style="margin-top:10px">Email: <a href="mailto:yugacs057@gmail.com">yugacs057@gmail.com</a> &nbsp;•&nbsp; Phone: <a href="tel:+919600784723">+91 96007 84723</a></p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      © <span id="year"></span> Yuvaraj R — Student Portfolio
+    </footer>
+  </main>
+
+  <script>
+    // Update footer year automatically
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
